@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aqlli Maydon — O'rganing, o'ynang, rivojlaning!</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%236960d9'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-size='24' font-family='Arial' font-weight='700' fill='white'%3EAM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Aqlli Maydon bosh sahifasi">
+      <span class="brand-mark" aria-hidden="true"><span>AM</span></span>
+      <span>Aqlli Maydon</span>
+    </a>
+    <nav class="main-nav" aria-label="Asosiy menyu">
+      <button class="nav-link active" data-view="home">Bosh sahifa</button>
+      <button class="nav-link" data-view="games">O'yinlar</button>
+      <button class="nav-link" data-view="progress">Natijalarim</button>
+    </nav>
+    <div class="profile">
+      <button class="streak" aria-label="7 kunlik qator"><span>🔥</span><strong>7 kun</strong></button>
+      <button class="avatar" aria-label="Profil"><span>AZ</span><i></i></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span>✦</span> BILING, O'YNANG, OSING</p>
+        <h1>Xush kelibsiz,<br><em>Aziz!</em></h1>
+        <p class="hero-subtitle">Bugungi sarguzashtga tayyormisan? <br>Keling, yangi yutuqlarga erishamiz!</p>
+        <button class="primary-btn" id="continueBtn"><span>Davom ettirish</span><b>→</b></button>
+      </div>
+      <div class="hero-art" aria-label="O'quvchi qahramon">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="spark spark-one">✦</div>
+        <div class="spark spark-two">✦</div>
+        <div class="spark spark-three">+</div>
+        <div class="planet planet-left">+<small>10</small></div>
+        <div class="planet planet-right">=</div>
+        <div class="book"></div>
+        <div class="character">
+          <div class="hair"></div>
+          <div class="head"><span class="eye left"></span><span class="eye right"></span><span class="smile"></span></div>
+          <div class="body"><div class="badge">A</div></div>
+          <div class="arm arm-left"></div><div class="arm arm-right"></div>
+          <div class="hand hand-left"></div><div class="hand hand-right"></div>
+          <div class="leg leg-left"></div><div class="leg leg-right"></div>
+          <div class="shoe shoe-left"></div><div class="shoe shoe-right"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="O'sish ko'rsatkichlari">
+      <article class="stat-card">
+        <div class="stat-icon coins">◆</div>
+        <div><span>Jami yulduzlar</span><strong id="starCount">1 250</strong></div>
+        <small>+120 bu hafta</small>
+      </article>
+      <article class="stat-card">
+        <div class="stat-icon trophy">♛</div>
+        <div><span>Eng yaxshi natija</span><strong>8 to'g'ri</strong></div>
+        <small>Matematika</small>
+      </article>
+      <article class="stat-card">
+        <div class="stat-icon puzzle">◫</div>
+        <div><span>Oyinlar tugatilgan</span><strong id="finishedCount">24</strong></div>
+        <small>Bu oy</small>
+      </article>
+    </section>
+
+    <section class="games-section">
+      <div class="section-heading">
+        <div><p class="eyebrow purple">SIZGA YOQADIGAN FANLAR</p><h2>O'yinlarni tanlang</h2></div>
+        <button class="all-games" id="allGamesBtn">Barchasini ko'rish <span>→</span></button>
+      </div>
+      <div class="game-grid" id="gameGrid">
+        <article class="game-card math-card" data-game="math">
+          <div class="game-head">
+            <div class="game-icon">π</div>
+            <span class="level">Daraja 3</span>
+          </div>
+          <h3>Matematika</h3>
+          <p>Sonlar va misollar olamiga sho'ng'ing</p>
+          <div class="progress-row"><div class="progress"><i style="width:72%"></i></div><strong>72%</strong></div>
+          <button class="play-btn" data-game="math"><span>O'ynash</span><b>▶</b></button>
+        </article>
+
+        <article class="game-card language-card" data-game="language">
+          <div class="game-head">
+            <div class="game-icon">Aa</div>
+            <span class="level">Daraja 2</span>
+          </div>
+          <h3>Ona tili</h3>
+          <p>So'zlar bilan sehrli sayohatga chiqing</p>
+          <div class="progress-row"><div class="progress"><i style="width:48%"></i></div><strong>48%</strong></div>
+          <button class="play-btn" data-game="language"><span>O'ynash</span><b>▶</b></button>
+        </article>
+
+        <article class="game-card computer-card" data-game="computer">
+          <div class="game-head">
+            <div class="game-icon">⌘</div>
+            <span class="level">Daraja 4</span>
+          </div>
+          <h3>Informatika</h3>
+          <p>Kompyuter dunyosini kashf eting</p>
+          <div class="progress-row"><div class="progress"><i style="width:61%"></i></div><strong>61%</strong></div>
+          <button class="play-btn" data-game="computer"><span>O'ynash</span><b>▶</b></button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <div class="modal" id="profileModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-profile></div>
+    <div class="profile-card" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+      <button class="close-modal" id="closeProfile" aria-label="Yopish">×</button>
+      <div id="guestView">
+        <div class="profile-logo">AM</div>
+        <h2 id="profileTitle">Aqlli Maydon hisobingiz</h2>
+        <p>Yutuqlaringizni saqlash va obunani boshqarish uchun tizimga kiring.</p>
+        <button class="google-btn" id="googleSignIn">
+          <span class="google-g">G</span>
+          Google orqali kirish
+        </button>
+      </div>
+      <div id="userView" hidden>
+        <div class="profile-avatar-large">AZ</div>
+        <h2 id="profileName">Azizbek</h2>
+        <p id="profileEmail">azizbek@gmail.com</p>
+        <div class="subscription-state">
+          <span>Obuna holati</span>
+          <strong id="subscriptionStatus">Bepul rejada</strong>
+        </div>
+        <button class="subscribe-btn" id="subscribeBtn">$1 / oy — Premiumga o'tish</button>
+        <button class="signout-btn" id="signOutBtn">Hisobdan chiqish</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="gameModal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="quiz-card" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+      <button class="close-modal" id="closeModal" aria-label="Yopish">×</button>
+      <div class="quiz-top">
+        <span class="quiz-category" id="quizCategory">Matematika</span>
+        <span class="quiz-score" id="quizScore">1/5</span>
+      </div>
+      <h2 id="quizTitle">Savol</h2>
+      <div class="answers" id="answers"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
