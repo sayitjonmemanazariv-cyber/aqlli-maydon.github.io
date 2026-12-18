@@ -22,9 +22,7 @@ document.getElementById("allGamesBtn").addEventListener("click", () => {
   showToast("Hammasi tayyor — o'yinni tanlang!");
 });
 
-document.getElementById("continueBtn").addEventListener("click", () => {
-  openQuiz("math");
-});
+document.getElementById("continueBtn").addEventListener("click", () => openQuiz("math"));
 
 const questions = {
   math: [
@@ -37,9 +35,9 @@ const questions = {
   language: [
     { text: "‘Kitob’ so‘zining sinonimi?", answers: ["Daftar", "Asar", "Qalam", "Jurnal"], correct: 1 },
     { text: "Qaysi so‘z fe’l?", answers: ["Tez", "Yurdi", "Katta", "Kitob"], correct: 1 },
-    { text: "Qaysi so‘z juft tovushli?", answers: ["Olma", "Anor", "Nok", "Uzum"], correct: 2 },
+    { text: "Qaysi gapda ega Ali?", answers: ["Ali kitob o'qidi", "Kitob stol ustida", "Sariq quyosh", "Katta eshik"], correct: 0 },
     { text: "‘Aql’ga zid ma’noli so‘z?", answers: ["Hikmat", "Ahmoqlik", "Bilim", "Ziyo"], correct: 1 },
-    { text: "Nutqning asosiy qismi?", answers: ["Gap", "Chiziq", "Belgi", "Raqam"], correct: 0 }
+    { text: "Kesim nima qiladi?", answers: ["Kimni ko'rsatadi", "Nima qilinishini bildiradi", "Raqamni bildiradi", "Sahifani ko'rsatadi"], correct: 1 }
   ],
   computer: [
     { text: "Kompyuterning miyasi?", answers: ["Monitor", "Sichqoncha", "Protsessor", "Printer"], correct: 2 },
@@ -90,6 +88,7 @@ function renderQuestion() {
     }
     return;
   }
+
   const question = list[questionIndex];
   locked = false;
   quizCategory.textContent = names[currentGame];
@@ -110,13 +109,12 @@ function chooseAnswer(index, button) {
   locked = true;
   const question = questions[currentGame][questionIndex];
   const buttons = [...answersEl.querySelectorAll(".answer")];
-  if (index === question.correct) {
-    button.classList.add("correct");
-    score++;
-  } else {
+  if (index === question.correct) button.classList.add("correct");
+  else {
     button.classList.add("wrong");
     buttons[question.correct].classList.add("correct");
   }
+  if (index === question.correct) score++;
   setTimeout(() => {
     questionIndex++;
     renderQuestion();
@@ -138,7 +136,7 @@ document.getElementById("closeModal").addEventListener("click", () => {
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
 });
-document.querySelector(".modal-backdrop").addEventListener("click", () => {
+document.querySelector("#gameModal .modal-backdrop").addEventListener("click", () => {
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
 });
@@ -166,7 +164,6 @@ function renderProfile() {
     document.getElementById("profileEmail").textContent = profile.email;
     document.querySelector(".avatar span").textContent = profile.initials;
     document.querySelector(".profile-avatar-large").textContent = profile.initials;
-
     if (profile.subscribed) {
       subscriptionStatus.textContent = "Premium — $1 / oy";
       subscribeBtn.textContent = "Premium faol";
@@ -189,13 +186,7 @@ document.querySelector(".avatar").addEventListener("click", () => {
 });
 
 document.getElementById("googleSignIn").addEventListener("click", () => {
-  const profile = {
-    name: "Azizbek",
-    email: "azizbek@gmail.com",
-    initials: "AZ",
-    subscribed: false
-  };
-  saveProfile(profile);
+  saveProfile({ name: "Azizbek", email: "azizbek@gmail.com", initials: "AZ", subscribed: false });
   renderProfile();
   showToast("Google hisobi ulandi");
 });
@@ -203,12 +194,10 @@ document.getElementById("googleSignIn").addEventListener("click", () => {
 subscribeBtn.addEventListener("click", () => {
   const profile = getProfile();
   if (!profile) return;
-
   if (profile.subscribed) {
     showToast("Premium obunang faol");
     return;
   }
-
   profile.subscribed = true;
   saveProfile(profile);
   renderProfile();
@@ -232,3 +221,77 @@ document.querySelector("[data-close-profile]").addEventListener("click", () => {
 });
 
 renderProfile();
+
+const lessons = {
+  math: {
+    category: "Matematika",
+    title: "Ko'paytirish jadvali",
+    lead: "Ko'paytirish — bir xil sonlarni bir necha marta qo'shishning qisqa usuli.",
+    example: "6 × 4 = 6 + 6 + 6 + 6 = 24",
+    tips: [
+      "<strong>Ko'paytiruvchilar o'rnini almashtirish mumkin:</strong> 3 × 5 = 5 × 3.",
+      "<strong>1 ga ko'paytirsangiz:</strong> son o'zgarmaydi.",
+      "<strong>0 ga ko'paytirsangiz:</strong> natija 0 bo'ladi."
+    ],
+    game: "math"
+  },
+  grammar: {
+    category: "Ona tili · Grammatika",
+    title: "Gap va uning asosiy bo'laklari",
+    lead: "Gap kim yoki nima haqida gapirganda ega va u qanday ish bajarsa kesim yordamida tushunamiz.",
+    example: "Ali kitob o'qiydi.<br><strong>Ega:</strong> Ali (kim?)<br><strong>Kesim:</strong> o'qiydi (nima qilyapti?)",
+    tips: [
+      "<strong>Ega</strong> kim? yoki nima? so'rog'iga javob beradi.",
+      "<strong>Kesim</strong> nima qildi?, nima qilyapti?, nima qiladi? kabi savollarga javob beradi.",
+      "<strong>So'z tartibi:</strong> Gapdagi so'zlar ma'noga mos va bog'liq bo'lishi kerak."
+    ],
+    game: "language"
+  },
+  computer: {
+    category: "Informatika",
+    title: "Kompyuterning asosiy qismlari",
+    lead: "Kompyuter — ma'lumotni qabul qiluvchi, qayta ishlovchi, saqlovchi va natijani ko'rsatib beruvchi qurilma.",
+    example: "Foydalanuvchi → kiritish qurilmasi → protsessor → xotira → monitor",
+    tips: [
+      "<strong>Protsessor</strong> barcha hisob-kitob va boshqaruv ishlarini bajaradi.",
+      "<strong>Operativ xotira</strong> ish vaqtida ma'lumotni tez saqlaydi.",
+      "<strong>Monitor</strong> natijani ekranda ko'rsatadi.",
+      "<strong>Klaviatura va sichqoncha</strong> ma'lumot kiritish uchun xizmat qiladi."
+    ],
+    game: "computer"
+  }
+};
+
+const lessonModal = document.getElementById("lessonModal");
+let selectedLessonGame = "math";
+
+function openLesson(key) {
+  const lesson = lessons[key];
+  if (!lesson) return;
+  selectedLessonGame = lesson.game;
+  document.getElementById("lessonKicker").textContent = lesson.category;
+  document.getElementById("lessonTitle").textContent = lesson.title;
+  document.getElementById("lessonLead").textContent = lesson.lead;
+  document.getElementById("lessonExample").innerHTML = lesson.example;
+  document.getElementById("lessonTips").innerHTML = lesson.tips
+    .map((tip) => `<div class="lesson-tip">${tip}</div>`)
+    .join("");
+  lessonModal.classList.add("open");
+  lessonModal.setAttribute("aria-hidden", "false");
+}
+
+document.querySelectorAll(".lesson-btn").forEach((button) => {
+  button.addEventListener("click", () => openLesson(button.dataset.lesson));
+});
+
+function closeLessonModal() {
+  lessonModal.classList.remove("open");
+  lessonModal.setAttribute("aria-hidden", "true");
+}
+
+document.getElementById("closeLesson").addEventListener("click", closeLessonModal);
+document.querySelector("[data-close-lesson]").addEventListener("click", closeLessonModal);
+document.getElementById("lessonPractice").addEventListener("click", () => {
+  closeLessonModal();
+  openQuiz(selectedLessonGame);
+});

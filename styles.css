@@ -325,6 +325,96 @@ main { width: 88%; max-width: 1240px; margin: 28px auto 60px; }
 .answer.correct{border-color:#55b781;background:#edf8f2;color:#3e9566;}
 .answer.wrong{border-color:#e98585;background:#fff1f1;color:#c85d5d;}
 
+.lessons-section { margin-top: 36px; }
+.lesson-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.lesson-card {
+  min-height: 205px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 12px;
+  align-content: start;
+}
+.lesson-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 900;
+}
+.math-lesson { background: #fff1d3; color: #db9c31; }
+.grammar-lesson { background: #edeafa; color: #7066d1; }
+.computer-lesson { background: #e6f5ec; color: #55a37d; }
+.lesson-card span { color: #9293a4; font-size: 11px; font-weight: 900; }
+.lesson-card h3 { margin: 3px 0 5px; font-size: 17px; }
+.lesson-card p { grid-column: 1 / -1; margin: 4px 0 10px; color: #77788f; font-size: 12px; line-height: 1.55; }
+.lesson-btn {
+  grid-column: 1 / -1;
+  height: 38px;
+  border: 0;
+  border-radius: 9px;
+  background: #f5f5fa;
+  color: #6960d9;
+  font-size: 12px;
+  font-weight: 900;
+  text-align: left;
+  padding: 0 12px;
+}
+
+.lesson-card .lesson-icon { grid-row: 1; }
+.lesson-detail {
+  position: relative;
+  width: min(520px, calc(100% - 32px));
+  max-height: 82vh;
+  overflow-y: auto;
+  background: white;
+  border-radius: 22px;
+  padding: 30px;
+  box-shadow: 0 24px 60px rgba(35,34,78,.25);
+}
+.lesson-kicker { color: #6960d9; font-size: 11px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
+.lesson-detail h2 { margin: 7px 42px 8px 0; font-size: 27px; }
+.lesson-lead { color: #77788f; font-size: 14px; line-height: 1.65; }
+.lesson-example {
+  background: #f7f7fb;
+  border-left: 4px solid #6960d9;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 16px 0;
+  color: #4d4d70;
+  font-weight: 800;
+  line-height: 1.55;
+}
+.lesson-tips { display: grid; gap: 8px; }
+.lesson-tip {
+  border: 1px solid #efeff5;
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: #77788f;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.lesson-tip strong { color: #3d3d61; }
+.lesson-practice {
+  width: 100%;
+  height: 48px;
+  border: 0;
+  border-radius: 11px;
+  background: #6960d9;
+  color: white;
+  font-weight: 900;
+  margin-top: 18px;
+}
+
+@media (max-width: 680px) {
+  .lesson-grid { grid-template-columns: 1fr; }
+}
+
 .profile-card {
   position: relative;
   width: min(390px, calc(100% - 32px));

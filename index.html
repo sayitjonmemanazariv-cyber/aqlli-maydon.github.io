@@ -111,6 +111,41 @@
         </article>
       </div>
     </section>
+
+    <section class="lessons-section">
+      <div class="section-heading">
+        <div><p class="eyebrow purple">KUNLIK DARS</p><h2>Avval tushunib oling</h2></div>
+      </div>
+      <div class="lesson-grid">
+        <article class="lesson-card">
+          <div class="lesson-icon math-lesson">π</div>
+          <div>
+            <span>Matematika</span>
+            <h3>Ko'paytirish jadvali</h3>
+            <p>6 × 4 — bu 6 sonini 4 marta qo'shish demakdir.</p>
+          </div>
+          <button class="lesson-btn" data-lesson="math">Darsni ochish →</button>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-icon grammar-lesson">Aa</div>
+          <div>
+            <span>Ona tili</span>
+            <h3>Gap va uning bo'laklari</h3>
+            <p>Ega kim? yoki nima?; kesim — nima qiladi? degan savollarga javob beradi.</p>
+          </div>
+          <button class="lesson-btn" data-lesson="grammar">Darsni ochish →</button>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-icon computer-lesson">⌘</div>
+          <div>
+            <span>Informatika</span>
+            <h3>Kompyuterning tuzilishi</h3>
+            <p>Protsessor — miyasi, xotira — ma'lumotni eslab qolishi, monitor — natijani ko'rsatishidir.</p>
+          </div>
+          <button class="lesson-btn" data-lesson="computer">Darsni ochish →</button>
+        </article>
+      </div>
+    </section>
   </main>
 
   <div class="toast" id="toast" role="status"></div>
@@ -142,6 +177,19 @@
     </div>
   </div>
 
+  <div class="modal" id="lessonModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-lesson></div>
+    <article class="lesson-detail" role="dialog" aria-modal="true" aria-labelledby="lessonTitle">
+      <button class="close-modal" id="closeLesson" aria-label="Yopish">×</button>
+      <span class="lesson-kicker" id="lessonKicker">Matematika</span>
+      <h2 id="lessonTitle">Dars mavzusi</h2>
+      <p class="lesson-lead" id="lessonLead"></p>
+      <div class="lesson-example" id="lessonExample"></div>
+      <div class="lesson-tips" id="lessonTips"></div>
+      <button class="lesson-practice" id="lessonPractice">Misollarni yechish →</button>
+    </article>
+  </div>
+
   <div class="modal" id="gameModal" aria-hidden="true">
     <div class="modal-backdrop"></div>
     <div class="quiz-card" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
@@ -155,6 +203,6 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
