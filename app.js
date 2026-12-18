@@ -30,21 +30,51 @@ const questions = {
     { text: "6 × 7 nechiga teng?", answers: ["36", "40", "42", "48"], correct: 2 },
     { text: "45 ÷ 5 nechiga teng?", answers: ["7", "8", "9", "10"], correct: 2 },
     { text: "Qaysi son juft?", answers: ["15", "21", "28", "33"], correct: 2 },
-    { text: "10 ning yarimi?", answers: ["2", "5", "6", "8"], correct: 1 }
+    { text: "10 ning yarimi?", answers: ["2", "5", "6", "8"], correct: 1 },
+    { text: "25 — 9 nechiga teng?", answers: ["14", "15", "16", "17"], correct: 2 },
+    { text: "8 × 3 nechiga teng?", answers: ["21", "22", "24", "26"], correct: 2 },
+    { text: "36 ÷ 6 nechiga teng?", answers: ["5", "6", "7", "8"], correct: 1 },
+    { text: "Qaysi son toq?", answers: ["16", "20", "27", "30"], correct: 2 },
+    { text: "4 ning 3 baravari?", answers: ["7", "10", "12", "14"], correct: 2 },
+    { text: "50 + 35 nechiga teng?", answers: ["75", "80", "85", "90"], correct: 2 },
+    { text: "Qaysi son 10 dan katta?", answers: ["8", "9", "11", "10"], correct: 2 },
+    { text: "18 ÷ 3 qiymatini toping.", answers: ["6", "8", "9", "12"], correct: 0 },
+    { text: "7 × 7 nechiga teng?", answers: ["47", "49", "56", "63"], correct: 1 },
+    { text: "100 — 25 nechiga teng?", answers: ["65", "70", "75", "80"], correct: 2 }
   ],
   language: [
     { text: "‘Kitob’ so‘zining sinonimi?", answers: ["Daftar", "Asar", "Qalam", "Jurnal"], correct: 1 },
     { text: "Qaysi so‘z fe’l?", answers: ["Tez", "Yurdi", "Katta", "Kitob"], correct: 1 },
     { text: "Qaysi gapda ega Ali?", answers: ["Ali kitob o'qidi", "Kitob stol ustida", "Sariq quyosh", "Katta eshik"], correct: 0 },
     { text: "‘Aql’ga zid ma’noli so‘z?", answers: ["Hikmat", "Ahmoqlik", "Bilim", "Ziyo"], correct: 1 },
-    { text: "Kesim nima qiladi?", answers: ["Kimni ko'rsatadi", "Nima qilinishini bildiradi", "Raqamni bildiradi", "Sahifani ko'rsatadi"], correct: 1 }
+    { text: "Kesim nima qiladi?", answers: ["Kimni ko'rsatadi", "Nima qilinishini bildiradi", "Raqamni bildiradi", "Sahifani ko'rsatadi"], correct: 1 },
+    { text: "‘Tez’ so‘zi nimani bildiradi?", answers: ["Holat", "Sifat", "Ega", "Kelishik"], correct: 1 },
+    { text: "Qaysi so‘z tinish belgisi bilan gap oxirida ishlatiladi?", answers: ["Oq", "Bor", "Bormi?", "Kitob"], correct: 2 },
+    { text: "‘Yozdi’ so‘zi qaysi so‘z turkumiga kiradi?", answers: ["Fe’l", "Son", "Olmosh", "Sifat"], correct: 0 },
+    { text: "‘Chiroyli’ so‘zining antonimi?", answers: ["Go'zal", "Yoqimli", "Xunuk", "Katta"], correct: 2 },
+    { text: "Gapning qaysi bo‘lagi kim? savoliga javob beradi?", answers: ["Kesim", "Ega", "Aniqlovchi", "To‘ldiruvchi"], correct: 1 },
+    { text: "‘Maktab’ so‘ziga nechanchi harf keladi?", answers: ["M", "N", "P", "K"], correct: 0 },
+    { text: "Qaysi biri ovoz chiqarib o‘qiladigan nutq unsuridir?", answers: ["Harflar", "Tovushlar", "Raqamlar", "Bo‘laklar"], correct: 1 },
+    { text: "‘Ular’ qanday so‘z turkumiga kiradi?", answers: ["Olmosh", "Fe’l", "Sifat", "Ravish"], correct: 0 },
+    { text: "Ot qanday predmetni bildiradi?", answers: ["Insonni", "Narsani", "Fikrni", "Hammasini"], correct: 3 },
+    { text: "Qaysi gap buyruq gapidir?", answers: ["Eshik ochildi.", "Eshikni yoping!", "Eshik katta.", "Qayerda eshik?"], correct: 1 }
   ],
   computer: [
     { text: "Kompyuterning miyasi?", answers: ["Monitor", "Sichqoncha", "Protsessor", "Printer"], correct: 2 },
     { text: "Internetga kirish qurilmasi?", answers: ["Router", "Klaviatura", "Kalonka", "Skanner"], correct: 0 },
     { text: "Faylni qanday saqlaymiz?", answers: ["Ctrl+P", "Ctrl+S", "Ctrl+C", "Ctrl+V"], correct: 1 },
     { text: "Brauzer nima?", answers: ["O'yin", "Tarmoq ko'rish dasturi", "Printer", "Mikrofon"], correct: 1 },
-    { text: "Nusxalash tugmalari?", answers: ["Ctrl+C", "Ctrl+S", "Ctrl+O", "Ctrl+Z"], correct: 0 }
+    { text: "Nusxalash tugmalari?", answers: ["Ctrl+C", "Ctrl+S", "Ctrl+O", "Ctrl+Z"], correct: 0 },
+    { text: "Nusxadan qo‘yish tugmalari?", answers: ["Ctrl+V", "Ctrl+X", "Ctrl+P", "Ctrl+N"], correct: 0 },
+    { text: "Qaysi qurilma chop etadi?", answers: ["Printer", "Monitor", "Sichqoncha", "Router"], correct: 0 },
+    { text: "Qaysi qurilma ma’lumot kiritadi?", answers: ["Klaviatura", "Monitor", "Printer", "Kalonka"], correct: 0 },
+    { text: "Algoritm nima?", answers: ["Tartibli ko'rsatmalar", "Monitor turi", "Virus", "Fayl nomi"], correct: 0 },
+    { text: "Virusdan himoya qiladi?", answers: ["Antivirus", "Brauzer", "Printer", "Sichqoncha"], correct: 0 },
+    { text: "Qaysi belgi elektron pochta ichida bo‘ladi?", answers: ["@", "#", "&", "*"], correct: 0 },
+    { text: "Faylni ochish uchun nima qilamiz?", answers: ["Ikki marta bosamiz", "Uni o'chiramiz", "Qayta nomlaymiz", "Yopamiz"], correct: 0 },
+    { text: "Parol nimaga kerak?", answers: ["Hisobni himoya qilish", "Ekranni o'chirish", "Musika tinglash", "Printer o'rnatish"], correct: 0 },
+    { text: "Qaysi biri dasturlash tili?", answers: ["Python", "Word", "Excel", "Paint"], correct: 0 },
+    { text: "Ma’lumotni uzoqqa uzatish uchun nima kerak?", answers: ["Internet", "Printer", "Skanner", "Kalonka"], correct: 0 }
   ]
 };
 
@@ -53,6 +83,7 @@ let currentGame = "math";
 let questionIndex = 0;
 let score = 0;
 let locked = false;
+let selectedQuestions = [];
 
 const modal = document.getElementById("gameModal");
 const quizCategory = document.getElementById("quizCategory");
@@ -65,13 +96,26 @@ function openQuiz(game) {
   questionIndex = 0;
   score = 0;
   locked = false;
+  const bank = questions[game];
+  let previous = JSON.parse(sessionStorage.getItem(`aqlliPrevious_${game}`) || "[]");
+  let available = bank.filter((item) => !previous.includes(item.text));
+  if (available.length < 5) {
+    previous = [];
+    available = [...bank];
+  }
+  for (let i = available.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [available[i], available[j]] = [available[j], available[i]];
+  }
+  selectedQuestions = available.slice(0, 5);
+  sessionStorage.setItem(`aqlliPrevious_${game}`, JSON.stringify(selectedQuestions.map((item) => item.text)));
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
   renderQuestion();
 }
 
 function renderQuestion() {
-  const list = questions[currentGame];
+  const list = selectedQuestions;
   if (questionIndex >= list.length) {
     quizCategory.textContent = names[currentGame];
     quizScore.textContent = `${list.length}/${list.length}`;
@@ -107,7 +151,7 @@ function renderQuestion() {
 function chooseAnswer(index, button) {
   if (locked) return;
   locked = true;
-  const question = questions[currentGame][questionIndex];
+  const question = selectedQuestions[questionIndex];
   const buttons = [...answersEl.querySelectorAll(".answer")];
   if (index === question.correct) button.classList.add("correct");
   else {
